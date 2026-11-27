@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LensBridge corrects lens aberrations and removes veiling glare by adapting to new optical systems with a few unpaired target images.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LensBridge: Frequency-Guided Compound Degradation Adaptation for Lens Aberration Correction and Veiling Glare Removal">
+  <meta property="og:description" content="Explore interactive input and restoration comparisons from real optical systems.">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>LensBridge: Frequency-Guided Compound Degradation Adaptation for Lens Aberration Correction and Veiling Glare Removal</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="compare.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="32" alt=""> <span class="wordmark">Lens<span>Bridge</span></span></a>
+      <nav aria-label="Project sections">
+        <a href="#results">Results</a><a href="#method">Method</a><a href="#benchmarks">Benchmarks</a><a href="#citation">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="title">
+      <h1 id="title"><span class="wordmark hero-brand">Lens<span>Bridge</span></span><span class="sr-only">: </span><span class="paper-title"><span>Frequency-Guided Compound Degradation Adaptation</span> <span>for Lens Aberration Correction and Veiling Glare Removal</span></span></h1>
+      <ul class="authors" aria-label="Authors">
+        <li>Xiaolong Qian<sup>1</sup></li><li>Zhonghua Yi<sup>1</sup></li><li>Qi Jiang<sup>1</sup></li><li>Kailun Yang<sup>2</sup></li><li>Shuhang Xie<sup>1</sup></li><li>Shaohua Gao<sup>1</sup></li><li>Kaiwei Wang<sup>1</sup></li>
+      </ul>
+      <p class="affiliations"><span><sup>1</sup> Zhejiang University</span><span><sup>2</sup> Hunan University</span></p>
+      <div class="paper-links"><a class="action action-primary" href="https://arxiv.org/abs/2610.00318">arXiv <span aria-hidden="true">↗</span></a><a class="action" href="https://github.com/XiaolongQian/LensBridge">GitHub <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <!-- GALLERY-START -->
+    <section class="section wrap results-section" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Restoration gallery</h2>
+      <div class="filter-toolbar">
+        <div class="filter-options" role="group" aria-label="Select an imaging system">
+          <button type="button" data-system-filter="single-lens" aria-pressed="true" aria-controls="system-single-lens">Single-Lens</button>
+          <button type="button" data-system-filter="hybrid-lens" aria-pressed="false" aria-controls="system-hybrid-lens">Metasurface-Refractive Hybrid Lens</button>
+          <button type="button" data-system-filter="nano" aria-pressed="false" aria-controls="system-nano">Nano System</button>
+          <button type="button" data-system-filter="caye" aria-pressed="false" aria-controls="system-caye">Caye System</button>
+          <button type="button" data-system-filter="udc" aria-pressed="false" aria-controls="system-udc">Under-Display Camera</button>
+        </div>
+        <p class="result-count sr-only" role="status"></p>
+      </div>
+      <div class="result-groups" id="result-groups">
+        <section class="result-system has-domains" id="system-single-lens" data-result-system="single-lens" aria-labelledby="system-single-lens-title">
+          <h3 class="system-name" id="system-single-lens-title">Single-Lens</h3>
+          <section class="result-group" aria-labelledby="real-sl-title" data-result-domain="Real">
+          <h4 id="real-sl-title">Real</h4>
+          <div class="example-pair">
+            <figure class="example" data-case="00545">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/sl-00545-input.webp" alt="Input: Illuminated arch" width="1200" height="800" fetchpriority="high">
+                <img class="after" src="assets/results/sl-00545-lensbridge.webp" alt="LensBridge restoration: Illuminated arch" width="1200" height="800" fetchpriority="high">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Single-Lens, Real: compare Illuminated arch">
+              </div>
+              <figcaption>Illuminated arch</figcaption>
+            </figure>
+            <figure class="example" data-case="00526">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/sl-00526-input.webp" alt="Input: Building facade" width="1200" height="800" loading="lazy" decoding="async">
+                <img class="after" src="assets/results/sl-00526-lensbridge.webp" alt="LensBridge restoration: Building facade" width="1200" height="800" loading="lazy" decoding="async">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Single-Lens, Real: compare Building facade">
+              </div>
+              <figcaption>Building facade</figcaption>
+            </figure>
+          </div>
+        </section>
+          <section class="result-group" aria-labelledby="screen-sl-title" data-result-domain="Screen">
+          <h4 id="screen-sl-title">Screen</h4>
+          <div class="example-pair">
+            <figure class="example" data-case="0886">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/screen-sl-0886-input.webp" alt="Input: Macaw" width="1200" height="800" loading="lazy" decoding="async">
+                <img class="after" src="assets/results/screen-sl-0886-lensbridge.webp" alt="LensBridge restoration: Macaw" width="1200" height="800" loading="lazy" decoding="async">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Single-Lens, Screen: compare Macaw">
+              </div>
+              <figcaption>Macaw</figcaption>
+            </figure>
+            <figure class="example" data-case="0876">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/screen-sl-0876-input.webp" alt="Input: Forest footbridge" width="1200" height="800" loading="lazy" decoding="async">
+                <img class="after" src="assets/results/screen-sl-0876-lensbridge.webp" alt="LensBridge restoration: Forest footbridge" width="1200" height="800" loading="lazy" decoding="async">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Single-Lens, Screen: compare Forest footbridge">
+              </div>
+              <figcaption>Forest footbridge</figcaption>
+            </figure>
+          </div>
+        </section>
+        </section>
+        <section class="result-system has-domains" id="system-hybrid-lens" data-result-system="hybrid-lens" aria-labelledby="system-hybrid-lens-title">
+          <h3 class="system-name" id="system-hybrid-lens-title">Metasurface-Refractive Hybrid Lens</h3>
+          <section class="result-group" aria-labelledby="real-mrl-title" data-result-domain="Real">
+          <h4 id="real-mrl-title">Real</h4>
+          <div class="example-pair">
+            <figure class="example" data-case="0058">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/mrl-0058-input.webp" alt="Input: Color chart" width="1200" height="800" loading="lazy" decoding="async">
+                <img class="after" src="assets/results/mrl-0058-lensbridge.webp" alt="LensBridge restoration: Color chart" width="1200" height="800" loading="lazy" decoding="async">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Metasurface-Refractive Hybrid Lens, Real: compare Color chart">
+              </div>
+              <figcaption>Color chart</figcaption>
+            </figure>
+            <figure class="example" data-case="0008">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/mrl-0008-input.webp" alt="Input: Garden and railing" width="1200" height="800" loading="lazy" decoding="async">
+                <img class="after" src="assets/results/mrl-0008-lensbridge.webp" alt="LensBridge restoration: Garden and railing" width="1200" height="800" loading="lazy" decoding="async">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Metasurface-Refractive Hybrid Lens, Real: compare Garden and railing">
+              </div>
+              <figcaption>Garden and railing</figcaption>
+            </figure>
+          </div>
+        </section>
+          <section class="result-group" aria-labelledby="screen-mrl-title" data-result-domain="Screen">
+          <h4 id="screen-mrl-title">Screen</h4>
+          <div class="example-pair">
+            <figure class="example" data-case="0078">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/screen-mrl-0078-input.webp" alt="Input: Aerial view" width="1200" height="800" loading="lazy" decoding="async">
+                <img class="after" src="assets/results/screen-mrl-0078-lensbridge.webp" alt="LensBridge restoration: Aerial view" width="1200" height="800" loading="lazy" decoding="async">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Metasurface-Refractive Hybrid Lens, Screen: compare Aerial view">
+              </div>
+              <figcaption>Aerial view</figcaption>
+            </figure>
+            <figure class="example" data-case="0202">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/screen-mrl-0202-input.webp" alt="Input: Train station" width="1200" height="800" loading="lazy" decoding="async">
+                <img class="after" src="assets/results/screen-mrl-0202-lensbridge.webp" alt="LensBridge restoration: Train station" width="1200" height="800" loading="lazy" decoding="async">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Metasurface-Refractive Hybrid Lens, Screen: compare Train station">
+              </div>
+              <figcaption>Train station</figcaption>
+            </figure>
+          </div>
+        </section>
+        </section>
+        <section class="result-system" id="system-nano" data-result-system="nano" aria-labelledby="system-nano-title">
+          <h3 class="system-name" id="system-nano-title">Nano System</h3>
+          <div class="result-group">
+          <div class="example-pair three-scenes">
+            <figure class="example" data-case="138301">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/nano-138301-input.webp" alt="Input: Fruit bowl" width="960" height="640" loading="lazy" decoding="async">
+                <img class="after" src="assets/results/nano-138301-lensbridge.webp" alt="LensBridge restoration: Fruit bowl" width="960" height="640" loading="lazy" decoding="async">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Nano System: compare Fruit bowl">
+              </div>
+              <figcaption>Fruit bowl</figcaption>
+            </figure>
+            <figure class="example" data-case="102302">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/nano-102302-input.webp" alt="Input: Frog" width="960" height="640" loading="lazy" decoding="async">
+                <img class="after" src="assets/results/nano-102302-lensbridge.webp" alt="LensBridge restoration: Frog" width="960" height="640" loading="lazy" decoding="async">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Nano System: compare Frog">
+              </div>
+              <figcaption>Frog</figcaption>
+            </figure>
+            <figure class="example" data-case="110802">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/nano-110802-input.webp" alt="Input: Purple flower" width="960" height="640" loading="lazy" decoding="async">
+                <img class="after" src="assets/results/nano-110802-lensbridge.webp" alt="LensBridge restoration: Purple flower" width="960" height="640" loading="lazy" decoding="async">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Nano System: compare Purple flower">
+              </div>
+              <figcaption>Purple flower</figcaption>
+            </figure>
+          </div>
+        </div>
+        </section>
+        <section class="result-system" id="system-caye" data-result-system="caye" aria-labelledby="system-caye-title">
+          <h3 class="system-name" id="system-caye-title">Caye System</h3>
+          <div class="result-group">
+          <div class="example-pair three-scenes">
+            <figure class="example" data-case="DSC06287">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/caye-DSC06287-input.webp" alt="Input: Garden facade" width="1200" height="800" loading="lazy" decoding="async">
+                <img class="after" src="assets/results/caye-DSC06287-lensbridge.webp" alt="LensBridge restoration: Garden facade" width="1200" height="800" loading="lazy" decoding="async">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Caye System: compare Garden facade">
+              </div>
+              <figcaption>Garden facade</figcaption>
+            </figure>
+            <figure class="example" data-case="DSC06291">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/caye-DSC06291-input.webp" alt="Input: Flowers" width="1200" height="800" loading="lazy" decoding="async">
+                <img class="after" src="assets/results/caye-DSC06291-lensbridge.webp" alt="LensBridge restoration: Flowers" width="1200" height="800" loading="lazy" decoding="async">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Caye System: compare Flowers">
+              </div>
+              <figcaption>Flowers</figcaption>
+            </figure>
+            <figure class="example" data-case="DSC06331">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/caye-DSC06331-input.webp" alt="Input: Campus building" width="1200" height="800" loading="lazy" decoding="async">
+                <img class="after" src="assets/results/caye-DSC06331-lensbridge.webp" alt="LensBridge restoration: Campus building" width="1200" height="800" loading="lazy" decoding="async">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Caye System: compare Campus building">
+              </div>
+              <figcaption>Campus building</figcaption>
+            </figure>
+          </div>
+        </div>
+        </section>
+        <section class="result-system" id="system-udc" data-result-system="udc" aria-labelledby="system-udc-title">
+          <h3 class="system-name" id="system-udc-title">Under-Display Camera</h3>
+          <div class="result-group">
+          <div class="example-pair">
+            <figure class="example portrait" data-case="20201105_153259480">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/udc-20201105_153259480-input.webp" alt="Input: Botanical sign" width="800" height="1200" loading="lazy" decoding="async">
+                <img class="after" src="assets/results/udc-20201105_153259480-lensbridge.webp" alt="LensBridge restoration: Botanical sign" width="800" height="1200" loading="lazy" decoding="async">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Under-Display Camera: compare Botanical sign">
+              </div>
+              <figcaption>Botanical sign</figcaption>
+            </figure>
+            <figure class="example portrait" data-case="20201105_163352428">
+              <div class="compare" data-compare>
+                <img class="before" src="assets/results/udc-20201105_163352428-input.webp" alt="Input: Office interior" width="800" height="1200" loading="lazy" decoding="async">
+                <img class="after" src="assets/results/udc-20201105_163352428-lensbridge.webp" alt="LensBridge restoration: Office interior" width="800" height="1200" loading="lazy" decoding="async">
+                <span class="tag tag-input" aria-hidden="true">Input</span><span class="tag tag-output" aria-hidden="true">LensBridge</span>
+                <span class="divider" aria-hidden="true"><span class="handle">‹ ›</span></span>
+                <input class="comparison-slider" type="range" min="0" max="100" value="50" aria-label="Under-Display Camera: compare Office interior">
+              </div>
+              <figcaption>Office interior</figcaption>
+            </figure>
+          </div>
+        </div>
+        </section>
+      </div>
+    </section>
+    <!-- GALLERY-END -->
+
+    <section class="section method-section" id="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <h2 id="method-title">Method</h2>
+        <figure class="paper-figure">
+          <a href="assets/figures/framework-full.webp" aria-label="Open the full-resolution LensBridge framework diagram">
+            <img src="assets/figures/framework.webp" alt="LensBridge framework showing a reusable aberration correction foundation, target adaptation, a shared diffusion backbone, and pseudo decomposition" loading="lazy" decoding="async" width="1320" height="540">
+          </a>
+        </figure>
+        <div class="stages">
+          <article><h3><span>Stage I</span>Reusable aberration correction</h3><p>The foundation learns lens aberration priors from simulated point spread functions in LensLib.</p></article>
+          <article><h3><span>Stage II</span>Target system adaptation</h3><p>Using a few unpaired images, FDC synthesizes training pairs with target-like glare, and FPD supplies distinct cues to the aberration and glare branches.</p></article>
+        </div>
+        <div class="stage-evidence">
+          <div><h3>What target adaptation adds</h3><p>On Nano and CAYE, Stage I corrects aberrations. Stage II further reduces veiling glare after adaptation to each system.</p></div>
+          <figure class="paper-figure additional-figure">
+            <a href="assets/figures/additional-full.webp" aria-label="Open Figure 5 at full resolution"><img src="assets/figures/additional.webp" alt="Figure 5. For Nano and CAYE, three columns show Input, Stage I, and LensBridge after target adaptation." width="1080" height="506" loading="lazy" decoding="async"></a>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="benchmarks" aria-labelledby="benchmark-title">
+      <h2 id="benchmark-title">Quantitative comparison</h2>
+      <figure class="paper-figure quantitative-figure">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table 1, scroll horizontally to read">
+          <a href="assets/figures/table1.webp" aria-label="Open Table 1 at full resolution"><img src="assets/figures/table1.webp" alt="Table 1. Quantitative comparisons across Screen and Real for SL and MRL in the unpaired target setting." width="2988" height="1716" loading="lazy" decoding="async"></a>
+        </div>
+      </figure>
+    </section>
+
+    <section class="section wrap figures-section" id="comparisons" aria-labelledby="comparisons-title">
+      <h2 id="comparisons-title">Compare with other methods</h2>
+      <figure class="paper-figure">
+        <figcaption>Screen domain</figcaption>
+        <a href="assets/figures/screen-full.webp" aria-label="Open Figure 3 at full resolution"><img src="assets/figures/screen.webp" alt="Figure 3. Screen comparisons for SL and MRL with input, baseline outputs, LensBridge and ground truth." width="1320" height="415" loading="lazy" decoding="async"></a>
+      </figure>
+      <figure class="paper-figure">
+        <figcaption>Real domain</figcaption>
+        <a href="assets/figures/real-full.webp" aria-label="Open Figure 4 at full resolution"><img src="assets/figures/real.webp" alt="Figure 4. Real comparisons for SL and MRL with input, baseline outputs and LensBridge." width="1320" height="466" loading="lazy" decoding="async"></a>
+      </figure>
+    </section>
+
+    <section class="section wrap citation-section" id="citation" aria-labelledby="citation-title">
+      <div class="citation-heading"><h2 id="citation-title">BibTeX</h2><a class="action" href="assets/lensbridge.bib" download>Download .bib</a></div>
+      <pre class="citation-block"><code>@misc{qian2026lensbridge,
+  title         = {{LensBridge}: Frequency-Guided Compound Degradation Adaptation for Lens Aberration Correction and Veiling Glare Removal},
+  author        = {Qian, Xiaolong and Yi, Zhonghua and Jiang, Qi and Yang, Kailun and Xie, Shuhang and Gao, Shaohua and Wang, Kaiwei},
+  year          = {2026},
+  eprint        = {2610.00318},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.IV},
+  url           = {https://arxiv.org/abs/2610.00318}
+}</code></pre>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#top"><img src="assets/mark.svg" width="28" height="28" alt=""> <span class="wordmark">Lens<span>Bridge</span></span></a><a href="https://github.com/XiaolongQian/LensBridge">Project repository <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>
