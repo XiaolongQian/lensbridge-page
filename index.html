@@ -10,8 +10,10 @@
   <meta name="theme-color" content="#f8f7f3">
   <title>LensBridge: Frequency-Guided Compound Degradation Adaptation for Lens Aberration Correction and Veiling Glare Removal</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://xiaolongqian.github.io/lensbridge-page/">
   <link rel="stylesheet" href="styles.css">
   <script src="compare.js" defer></script>
+  <script src="page-views.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -27,6 +29,7 @@
   <main id="main">
     <section class="hero wrap" id="top" aria-labelledby="title">
       <h1 id="title"><span class="wordmark hero-brand">Lens<span>Bridge</span></span><span class="sr-only">: </span><span class="paper-title"><span>Frequency-Guided Compound Degradation Adaptation</span> <span>for Lens Aberration Correction and Veiling Glare Removal</span></span></h1>
+      <p class="hero-summary"><strong>TL;DR</strong> LensBridge reuses an aberration-correction foundation and adapts it with a few unpaired target images to restore detail and reduce veiling glare.</p>
       <ul class="authors" aria-label="Authors">
         <li>Xiaolong Qian<sup>1</sup></li><li>Zhonghua Yi<sup>1</sup></li><li>Qi Jiang<sup>1</sup></li><li>Kailun Yang<sup>2</sup></li><li>Shuhang Xie<sup>1</sup></li><li>Shaohua Gao<sup>1</sup></li><li>Kaiwei Wang<sup>1</sup></li>
       </ul>
@@ -379,6 +382,16 @@
     </section>
     <!-- GALLERY-END -->
 
+    <section class="section wrap insight-section" id="insight" aria-labelledby="insight-title">
+      <div class="insight-copy">
+        <h2 id="insight-title">Why frequency helps</h2>
+        <p>Lens aberrations change Fourier amplitudes across a broad range of frequencies. Veiling glare adds stronger changes at low frequencies. LensBridge uses this difference to guide adaptation to the target system.</p>
+      </div>
+      <figure class="paper-figure">
+        <a href="assets/figures/frequency-insight-full.webp" aria-label="Open Figure 1(b) at full resolution"><img src="assets/figures/frequency-insight.webp" alt="Figure 1(b). Aberrations produce broadband amplitude changes, while additional veiling glare produces stronger low-frequency changes. These observations motivate frequency-guided degradation completion and pseudo decomposition." width="1053" height="824" loading="lazy" decoding="async"></a>
+      </figure>
+    </section>
+
     <section class="section method-section" id="method" aria-labelledby="method-title">
       <div class="wrap">
         <h2 id="method-title">Method</h2>
@@ -435,6 +448,14 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#top"><img src="assets/mark.svg" width="28" height="28" alt=""> <span class="wordmark">Lens<span>Bridge</span></span></a><a href="https://github.com/XiaolongQian/LensBridge">Project repository <span aria-hidden="true">↗</span></a></div></footer>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><img src="assets/mark.svg" width="28" height="28" alt=""> <span class="wordmark">Lens<span>Bridge</span></span></a>
+      <div class="footer-links">
+        <span class="page-views" id="page-views" data-goatcounter-site="" hidden>Page views <strong></strong></span>
+        <a href="https://github.com/XiaolongQian/LensBridge">Project repository <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
