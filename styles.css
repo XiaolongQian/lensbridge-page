@@ -47,7 +47,9 @@ nav a { font-size: .88rem; color: var(--ink); text-decoration: none; font-weight
 nav a:hover { text-decoration: underline; }
 
 .hero { text-align: center; padding-block: clamp(1.8rem, 4vw, 3.4rem) clamp(1.5rem, 3vw, 2.5rem); }
-.hero-brand { display: block; font-size: clamp(3.55rem, 7.4vw, 6.4rem); line-height: .94; margin-bottom: .9rem; }
+.hero-lockup { display: flex; align-items: center; justify-content: center; gap: clamp(.85rem, 1.5vw, 1.4rem); margin-bottom: .9rem; }
+.hero-mark { display: block; flex: none; width: clamp(4rem, 7vw, 6.25rem); height: auto; }
+.hero-brand { font-size: clamp(3.55rem, 7.4vw, 6.4rem); line-height: .94; }
 .paper-title { display: block; margin-inline: auto; font-size: clamp(1.5rem, 3.05vw, 2.65rem); text-wrap: balance; line-height: 1.12; letter-spacing: -.035em; }
 .paper-title > span { display: block; }
 .hero-summary { max-width: 70ch; margin: 1.25rem auto 0; color: var(--body); text-wrap: pretty; }
@@ -139,6 +141,8 @@ nav a:hover { text-decoration: underline; }
 }
 
 @media (max-width: 510px) {
+  .hero-lockup { flex-direction: column; gap: .35rem; }
+  .hero-mark { width: 3.75rem; }
   .header-inner { gap: .55rem; min-height: 0; padding-block: .6rem .5rem; flex-wrap: wrap; justify-content: space-between; }
   nav { order: 3; width: 100%; margin: 0; gap: 1.25rem; }
   nav a { padding-block: .23rem; }
